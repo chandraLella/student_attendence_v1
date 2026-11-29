@@ -11,16 +11,16 @@ Both run on ONNX Runtime (CPU by default, NVIDIA GPU with `onnxruntime-gpu` + `A
 
 ## Setup
 1) Create a virtual env and install all the requirements in requirements.txt
-    python -m venv .venv && source .venv/bin/activate
-    pip install -r requirements.txt
+    >> python -m venv .venv && source .venv/bin/activate
+    >> pip install -r requirements.txt
 2) Download the face models (once; ~38 MB, SHA-256 verified, saved in ./models)
-    python download_models.py
+    >> python download_models.py
 3) Start the APIs of the face backend in terminal 1
-    uvicorn webapp.main:app --port 8000
+    >> uvicorn webapp.main:app --port 8000
 4) Run the ui in terminal 2
-    cd frontend
-    npm install
-    npm run dev  # http://localhost:5173
+    >> cd frontend
+    >> npm install
+    >> npm run dev  # http://localhost:5173
 
 Command-line scripts work as before (`enroll.py`, then `attendance.py`). Embeddings files from the
 old model are refused with a clear message - re-run `enroll.py`.
