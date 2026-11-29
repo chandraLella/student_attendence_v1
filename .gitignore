@@ -1,0 +1,19 @@
+# Student faces and attendance records are personal data - never commit them.
+data/
+enroll_output/
+attendance_*/
+*.db
+*.pkl
+# Downloaded model weights (fetched by download_models.py)
+models/*.onnx
+models/*.part
+# Build / OS noise
+__pycache__/
+*.pyc
+.DS_Store
+frontend/node_modules/
+frontend/dist/
+.venv/
+~$*
+attendence_system_v1/
+__pycache__/
