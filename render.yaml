@@ -1,0 +1,23 @@
+# Render Blueprint for the backend API. New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: attendance-api
+    runtime: docker
+    plan: starter            # 512 MB. Move to "standard" (2 GB) if photo processing runs out of memory.
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /login
+    disk:
+      name: data
+      mountPath: /var/data   # SQLite DB, class photos, face crops (ATT_DATA_DIR)
+      sizeGB: 5
+    envVars:
+      - key: ATT_SECRET_KEY
+        generateValue: true
+      - key: ATT_ADMIN_USER
+        sync: false
+      - key: ATT_ADMIN_PASS
+        sync: false
+      - key: ATT_EMPLOYEE_USER
+        sync: false
+      - key: ATT_EMPLOYEE_PASS
+        sync: false

@@ -1,0 +1,13 @@
+.git/
+.venv/
+__pycache__/
+*.pyc
+data/
+models/
+frontend/
+sample_class_photos/
+enroll_output/
+attendance_*/
+attendence_system_v1/
+*.db
+*.pkl

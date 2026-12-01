@@ -65,5 +65,24 @@ http://localhost:5173 works. To test from a phone on the same Wi-Fi:
     cd frontend
     VITE_HTTPS_CERT=./192.168.1.20+1.pem VITE_HTTPS_KEY=./192.168.1.20+1-key.pem npm run dev
     # open https://192.168.1.20:5173 on the phone
-For production, serve the built frontend and the API behind HTTPS (nginx/Caddy). A mobile app
+For production, serve the built frontend and the API behind HTTPS (nginx/Caddy), or use the
+Vercel + Render setup below. A mobile app
 can wrap the same frontend with Capacitor; it then needs camera permission in the app manifest.
+
+## Deploying (Vercel frontend + Render backend)
+The API needs a persistent disk (SQLite, photos) and long-running background jobs, so it runs on
+Render as a Docker service; the React app runs on Vercel. Vercel forwards `/api/*` and `/media/*`
+to Render (`frontend/vercel.json`), so the browser sees one origin and the session cookie just works.
+
+1) **Backend (Render):** push this repo, then in Render: New > Blueprint > pick the repo.
+   `render.yaml` creates the `attendance-api` Docker service with a 5 GB disk at `/var/data`.
+   Set `ATT_ADMIN_USER/PASS` and `ATT_EMPLOYEE_USER/PASS` when prompted (`ATT_SECRET_KEY` is generated).
+   Models are downloaded at image build time. Use the `standard` plan if processing runs out of memory.
+2) **Frontend (Vercel):** replace `RENDER_SERVICE` in `frontend/vercel.json` with your Render
+   service name, then:
+    >> cd frontend
+    >> npx vercel login
+    >> npx vercel --prod      # first run links/creates the project; root directory = frontend
+
+Vercel proxied requests have body-size and duration limits; if large multi-photo uploads fail,
+upload fewer photos per batch.
